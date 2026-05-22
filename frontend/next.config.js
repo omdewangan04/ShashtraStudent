@@ -4,7 +4,7 @@ const nextConfig = {
     domains: ['res.cloudinary.com', 'images.unsplash.com', 'via.placeholder.com'],
   },
   experimental: {
-    serverActions: true,
+    serverActions: {},
   },
 };
 
