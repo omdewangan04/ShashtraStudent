@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Light Mode ── Earthy Brown Palette */
+    --background: 0 0% 100%;
+    --foreground: 24 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 20% 15%;
+
+    /* Primary: Earthy Brown */
+    --primary: 24 38% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Tan/Beige */
+    --secondary: 24 30% 92%;
+    --secondary-foreground: 24 40% 25%;
+
+    /* Muted: Very light warm gray/beige */
+    --muted: 24 20% 96%;
+    --muted-foreground: 24 15% 45%;
+
+    /* Accent: Darker Brown */
+    --accent: 24 38% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 20% 88%;
+    --input: 24 20% 90%;
+    --ring: 24 38% 45%;
+    --radius: 0.5rem;
+
+    /* Custom brand vars */
+    --teal: 182 75% 42%;
+    --gold: 43 95% 52%;
+    --brown-deep: 24 45% 30%;
+    --brown-light: 24 40% 60%;
+  }
+
+  .dark {
+    /* ── Dark Mode ── Deep earthy brown background */
+    --background: 24 25% 10%;
+    --foreground: 24 20% 90%;
+
+    --card: 24 20% 14%;
+    --card-foreground: 24 20% 90%;
+
+    --popover: 24 20% 14%;
+    --popover-foreground: 24 20% 90%;
+
+    /* Primary stays earthy brown */
+    --primary: 24 40% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 24 25% 20%;
+    --secondary-foreground: 24 30% 85%;
+
+    --muted: 24 20% 18%;
+    --muted-foreground: 24 15% 65%;
+
+    --accent: 24 35% 25%;
+    --accent-foreground: 24 40% 85%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 20% 22%;
+    --input: 24 20% 20%;
+    --ring: 24 40% 55%;
+
+    --teal: 182 70% 50%;
+    --gold: 43 90% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display text-primary; }
+}
+
+@layer components {
+  /* ── Brand gradient: earthy brown shades ── */
+  .gradient-brand {
+    background: linear-gradient(135deg, hsl(24, 38%, 45%) 0%, hsl(24, 45%, 35%) 100%);
+  }
+
+  /* ── Hero: ultra-deep brown/charcoal ── */
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(24, 25%, 10%) 0%, hsl(24, 30%, 15%) 100%);
+  }
+
+  /* ── Teal accent gradient ── */
+  .gradient-teal {
+    background: linear-gradient(135deg, hsl(182, 75%, 42%) 0%, hsl(195, 80%, 38%) 100%);
+  }
+
+  /* ── Gold/amber accent gradient ── */
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(43, 95%, 52%) 0%, hsl(32, 95%, 50%) 100%);
+  }
+
+  /* ── Brown card glow ── */
+  .card-glow {
+    box-shadow: 0 0 0 1px hsl(24 38% 45% / 0.15), 0 4px 24px hsl(24 38% 45% / 0.08);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
+  }
+  .sidebar-link.active {
+    background: linear-gradient(135deg, hsl(24 38% 45% / 0.15), hsl(24 45% 35% / 0.08));
+    @apply text-primary;
+  }
+  .sidebar-link:not(.active) {
+    @apply text-muted-foreground hover:bg-muted hover:text-foreground;
+  }
+
+  .stat-card {
+    @apply bg-card border border-border rounded-2xl p-5 flex flex-col gap-3;
+  }
+
+  /* ── Brown glowing button ── */
+  .btn-primary {
+    background: linear-gradient(135deg, hsl(24, 38%, 45%), hsl(24, 45%, 40%));
+    @apply text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all duration-200;
+    box-shadow: 0 4px 20px hsl(24 38% 45% / 0.4);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 28px hsl(24 38% 45% / 0.55);
+    transform: translateY(-1px);
+  }
+
+  /* ── Teal pill badge ── */
+  .badge-teal {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full;
+    background: hsl(182 75% 42% / 0.12);
+    color: hsl(var(--teal));
+  }
+
+  /* ── Gold badge ── */
+  .badge-gold {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full;
+    background: hsl(43 95% 52% / 0.12);
+    color: hsl(var(--gold));
+  }
+}
+
+/* ── Custom scrollbar (brown tint) ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(24 38% 45% / 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(24 38% 45% / 0.7);
+}
+
+/* ── Loading shimmer ── */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: hsl(var(--muted));
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(24 30% 90% / 0.4), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* ── Gradient text utility ── */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(24, 38%, 55%), hsl(24, 45%, 35%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, hsl(43, 95%, 52%), hsl(32, 95%, 50%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

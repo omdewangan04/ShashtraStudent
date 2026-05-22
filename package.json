@@ -1,0 +1,16 @@
+{
+  "name": "shashtra-learning-platform",
+  "version": "1.0.0",
+  "description": "Shashtra Learning Platform - Full Stack LMS",
+  "scripts": {
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "seed": "cd backend && npm run seed",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}
